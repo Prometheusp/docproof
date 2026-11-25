@@ -4,6 +4,210 @@
  */
 import { GenericContractsDeclaration } from "~~/utils/scaffold-eth/contract";
 
-const deployedContracts = {} as const;
+const deployedContracts = {
+  31337: {
+    DocProof: {
+      address: "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+      abi: [
+        {
+          anonymous: false,
+          inputs: [
+            {
+              indexed: true,
+              internalType: "bytes32",
+              name: "fileHash",
+              type: "bytes32",
+            },
+            {
+              indexed: true,
+              internalType: "address",
+              name: "author",
+              type: "address",
+            },
+            {
+              indexed: false,
+              internalType: "string",
+              name: "title",
+              type: "string",
+            },
+            {
+              indexed: false,
+              internalType: "uint256",
+              name: "registeredAt",
+              type: "uint256",
+            },
+          ],
+          name: "DocumentRegistered",
+          type: "event",
+        },
+        {
+          anonymous: false,
+          inputs: [
+            {
+              indexed: true,
+              internalType: "bytes32",
+              name: "fileHash",
+              type: "bytes32",
+            },
+            {
+              indexed: true,
+              internalType: "address",
+              name: "author",
+              type: "address",
+            },
+            {
+              indexed: false,
+              internalType: "uint256",
+              name: "revokedAt",
+              type: "uint256",
+            },
+          ],
+          name: "DocumentRevoked",
+          type: "event",
+        },
+        {
+          inputs: [
+            {
+              internalType: "uint256",
+              name: "offset",
+              type: "uint256",
+            },
+            {
+              internalType: "uint256",
+              name: "limit",
+              type: "uint256",
+            },
+          ],
+          name: "getDocuments",
+          outputs: [
+            {
+              components: [
+                {
+                  internalType: "bytes32",
+                  name: "fileHash",
+                  type: "bytes32",
+                },
+                {
+                  internalType: "address",
+                  name: "author",
+                  type: "address",
+                },
+                {
+                  internalType: "uint64",
+                  name: "registeredAt",
+                  type: "uint64",
+                },
+                {
+                  internalType: "uint64",
+                  name: "revokedAt",
+                  type: "uint64",
+                },
+                {
+                  internalType: "string",
+                  name: "title",
+                  type: "string",
+                },
+              ],
+              internalType: "struct DocProof.Document[]",
+              name: "page",
+              type: "tuple[]",
+            },
+            {
+              internalType: "uint256",
+              name: "total",
+              type: "uint256",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "fileHash",
+              type: "bytes32",
+            },
+            {
+              internalType: "string",
+              name: "title",
+              type: "string",
+            },
+          ],
+          name: "registerDocument",
+          outputs: [],
+          stateMutability: "nonpayable",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "fileHash",
+              type: "bytes32",
+            },
+          ],
+          name: "revokeDocument",
+          outputs: [],
+          stateMutability: "nonpayable",
+          type: "function",
+        },
+        {
+          inputs: [
+            {
+              internalType: "bytes32",
+              name: "fileHash",
+              type: "bytes32",
+            },
+          ],
+          name: "verifyDocument",
+          outputs: [
+            {
+              internalType: "bool",
+              name: "found",
+              type: "bool",
+            },
+            {
+              components: [
+                {
+                  internalType: "bytes32",
+                  name: "fileHash",
+                  type: "bytes32",
+                },
+                {
+                  internalType: "address",
+                  name: "author",
+                  type: "address",
+                },
+                {
+                  internalType: "uint64",
+                  name: "registeredAt",
+                  type: "uint64",
+                },
+                {
+                  internalType: "uint64",
+                  name: "revokedAt",
+                  type: "uint64",
+                },
+                {
+                  internalType: "string",
+                  name: "title",
+                  type: "string",
+                },
+              ],
+              internalType: "struct DocProof.Document",
+              name: "document",
+              type: "tuple",
+            },
+          ],
+          stateMutability: "view",
+          type: "function",
+        },
+      ],
+      inheritedFunctions: {},
+      deployedOnBlock: 1,
+    },
+  },
+} as const;
 
 export default deployedContracts satisfies GenericContractsDeclaration;

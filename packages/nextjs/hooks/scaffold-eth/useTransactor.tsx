@@ -21,7 +21,7 @@ const TxnNotification = ({ message, blockExplorerLink }: { message: string; bloc
       <p className="my-0">{message}</p>
       {blockExplorerLink && blockExplorerLink.length > 0 ? (
         <a href={blockExplorerLink} target="_blank" rel="noreferrer" className="block link">
-          check out transaction
+          посмотреть транзакцию
         </a>
       ) : null}
     </div>
@@ -42,7 +42,7 @@ export const useTransactor = (_walletClient?: WalletClient): TransactionFunc => 
 
   const result: TransactionFunc = async (tx, options) => {
     if (!walletClient) {
-      notification.error("Cannot access account");
+      notification.error("Нет доступа к кошельку");
       console.error("⚡️ ~ file: useTransactor.tsx ~ error");
       return;
     }
@@ -57,7 +57,7 @@ export const useTransactor = (_walletClient?: WalletClient): TransactionFunc => 
       // Get full transaction from public client
       const publicClient = getPublicClient(wagmiConfig);
 
-      notificationId = notification.loading(<TxnNotification message="Awaiting for user confirmation" />);
+      notificationId = notification.loading(<TxnNotification message="Подтвердите транзакцию в кошельке" />);
       if (typeof tx === "function") {
         // Tx is already prepared by the caller
         const result = await tx();
@@ -72,7 +72,7 @@ export const useTransactor = (_walletClient?: WalletClient): TransactionFunc => 
       blockExplorerTxURL = chainId ? getBlockExplorerTxLink(chainId, transactionHash) : "";
 
       notificationId = notification.loading(
-        <TxnNotification message="Waiting for transaction to complete." blockExplorerLink={blockExplorerTxURL} />,
+        <TxnNotification message="Ждём включения в блок" blockExplorerLink={blockExplorerTxURL} />,
       );
 
       transactionReceipt = await publicClient.waitForTransactionReceipt({
@@ -84,10 +84,8 @@ export const useTransactor = (_walletClient?: WalletClient): TransactionFunc => 
       if (transactionReceipt.status === "reverted") throw new Error("Transaction reverted");
 
       notification.success(
-        <TxnNotification message="Transaction completed successfully!" blockExplorerLink={blockExplorerTxURL} />,
-        {
-          icon: "🎉",
-        },
+        <TxnNotification message="Транзакция выполнена" blockExplorerLink={blockExplorerTxURL} />,
+        {},
       );
 
       if (options?.onBlockConfirmation) options.onBlockConfirmation(transactionReceipt);

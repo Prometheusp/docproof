@@ -1,15 +1,16 @@
 "use client";
 
 import React, { useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { hardhat } from "viem/chains";
 import { Bars3Icon, BugAntIcon } from "@heroicons/react/24/outline";
+import { HashGlyph } from "~~/components/docproof/HashGlyph";
 import { FaucetButton, RainbowKitCustomConnectButton } from "~~/components/scaffold-eth";
 import { useOutsideClick, useTargetNetwork } from "~~/hooks/scaffold-eth";
 
-
+// SHA-256 от строки «DocProof»
+const LOGO_HASH = "0xf56f08d8cf0ccd2b6f9b41bcaad72a28f88fc4bcf43320cc70108c5c41d8ecf9";
 
 type HeaderMenuLink = {
   label: string;
@@ -18,15 +19,10 @@ type HeaderMenuLink = {
 };
 
 export const menuLinks: HeaderMenuLink[] = [
-  {
-    label: 'Home',
-    href: '/'
-  },
-  {
-    label: 'Debug Contracts',
-    href: '/debug',
-    icon: <BugAntIcon className="h-4 w-4" />
-  }
+  { label: "Реестр", href: "/" },
+  { label: "Регистрация", href: "/register" },
+  { label: "Проверка", href: "/verify" },
+  { label: "Отладка", href: "/debug", icon: <BugAntIcon className="h-4 w-4" /> },
 ];
 
 export const HeaderMenuLinks = () => {
@@ -84,13 +80,8 @@ export const Header = () => {
           </ul>
         </details>
         <Link href="/" passHref className="hidden lg:flex items-center gap-2 ml-4 mr-6 shrink-0">
-          <div className="flex relative w-10 h-10">
-            <Image alt="SE2 logo" className="cursor-pointer" fill src="/logo.svg" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-bold leading-tight">Scaffold-ETH</span>
-            <span className="text-xs">Ethereum dev stack</span>
-          </div>
+          <HashGlyph hash={LOGO_HASH} size={36} />
+          <span className="text-lg font-bold">DocProof</span>
         </Link>
         <ul className="hidden lg:flex lg:flex-nowrap h-full m-0 p-0 list-none">
           <HeaderMenuLinks />

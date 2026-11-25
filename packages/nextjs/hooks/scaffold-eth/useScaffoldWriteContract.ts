@@ -91,17 +91,17 @@ export function useScaffoldWriteContract<TContractName extends ContractName>(
     options?: ScaffoldWriteContractOptions,
   ) => {
     if (!deployedContractData) {
-      notification.error("Target Contract is not deployed, did you forget to run `yarn deploy`?");
+      notification.error("Контракт не развёрнут. Выполните `yarn deploy`");
       return;
     }
 
     if (!accountChain?.id) {
-      notification.error("Please connect your wallet");
+      notification.error("Подключите кошелёк");
       return;
     }
 
     if (accountChain?.id !== selectedNetwork.id) {
-      notification.error(`Wallet is connected to the wrong network. Please switch to ${selectedNetwork.name}`);
+      notification.error(`Кошелёк в другой сети. Переключитесь на ${selectedNetwork.name}`);
       return;
     }
 
@@ -153,16 +153,16 @@ export function useScaffoldWriteContract<TContractName extends ContractName>(
     options?: Omit<ScaffoldWriteContractOptions, "onBlockConfirmation" | "blockConfirmations">,
   ) => {
     if (!deployedContractData) {
-      notification.error("Target Contract is not deployed, did you forget to run `yarn deploy`?");
+      notification.error("Контракт не развёрнут. Выполните `yarn deploy`");
       return;
     }
     if (!accountChain?.id) {
-      notification.error("Please connect your wallet");
+      notification.error("Подключите кошелёк");
       return;
     }
 
     if (accountChain?.id !== selectedNetwork.id) {
-      notification.error(`Wallet is connected to the wrong network. Please switch to ${selectedNetwork.name}`);
+      notification.error(`Кошелёк в другой сети. Переключитесь на ${selectedNetwork.name}`);
       return;
     }
 

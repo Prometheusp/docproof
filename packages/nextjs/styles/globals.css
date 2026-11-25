@@ -16,22 +16,26 @@
 @plugin "daisyui/theme" {
   name: "light";
 
-  --color-primary: #93bbfb;
-  --color-primary-content: #212638;
-  --color-secondary: #dae8ff;
+  --color-primary: #14532d;
+  --color-primary-content: #ffffff;
+  --color-secondary: #d5e3da;
   --color-secondary-content: #212638;
-  --color-accent: #93bbfb;
+  --color-accent: #1d6b3c;
   --color-accent-content: #212638;
   --color-neutral: #212638;
   --color-neutral-content: #ffffff;
   --color-base-100: #ffffff;
-  --color-base-200: #f4f8ff;
-  --color-base-300: #dae8ff;
-  --color-base-content: #212638;
-  --color-info: #93bbfb;
-  --color-success: #34eeb6;
-  --color-warning: #ffcf72;
-  --color-error: #ff8863;
+  --color-base-200: #eef3f0;
+  --color-base-300: #d5e3da;
+  --color-base-content: #15231b;
+  --color-info: #cfe3f5;
+  --color-info-content: #15231b;
+  --color-success: #b7e4c7;
+  --color-success-content: #15231b;
+  --color-warning: #ffe0a3;
+  --color-warning-content: #15231b;
+  --color-error: #f3b4ab;
+  --color-error-content: #15231b;
 
   --radius-field: 0rem;
   --radius-box: 0rem;
@@ -43,22 +47,26 @@
 @plugin "daisyui/theme" {
   name: "dark";
 
-  --color-primary: #212638;
-  --color-primary-content: #f9fbff;
-  --color-secondary: #323f61;
+  --color-primary: #7fd6a0;
+  --color-primary-content: #0d1a13;
+  --color-secondary: #24382d;
   --color-secondary-content: #f9fbff;
-  --color-accent: #4969a6;
+  --color-accent: #4fae77;
   --color-accent-content: #f9fbff;
-  --color-neutral: #f9fbff;
+  --color-neutral: #eef3f0;
   --color-neutral-content: #385183;
-  --color-base-100: #385183;
-  --color-base-200: #2a3655;
-  --color-base-300: #212638;
-  --color-base-content: #f9fbff;
-  --color-info: #385183;
-  --color-success: #34eeb6;
-  --color-warning: #ffcf72;
-  --color-error: #ff8863;
+  --color-base-100: #18261e;
+  --color-base-200: #101a14;
+  --color-base-300: #2b4034;
+  --color-base-content: #e8f0eb;
+  --color-info: #27465f;
+  --color-info-content: #f4f8f5;
+  --color-success: #1f5a37;
+  --color-success-content: #f4f8f5;
+  --color-warning: #6b4c0c;
+  --color-warning-content: #f4f8f5;
+  --color-error: #7a2f26;
+  --color-error-content: #f4f8f5;
 
   --radius-field: 0rem;
   --radius-box: 0rem;
@@ -111,6 +119,15 @@
   box-shadow: none;
 }
 
+/* Фоновые цвета статусов светлые, для текста нужен более контрастный тон */
+.text-error {
+  color: #b3261e;
+}
+
+[data-theme="dark"] .text-error {
+  color: #ff9c8f;
+}
+
 .link {
   text-underline-offset: 2px;
 }
@@ -118,4 +135,3 @@
 .link:hover {
   opacity: 80%;
 }
-  
